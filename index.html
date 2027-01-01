@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StarWeave Virtual Visual Engine For Android</title>
+<style>
+:root{--bg:#07060f;--card:rgba(24,21,52,.82);--line:rgba(160,150,255,.22);--p:#8d8cff;--t:#ecebff;--d:#a7a3c8}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--t);font-family:-apple-system,"Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+body{background:radial-gradient(ellipse at 15% 0%,rgba(111,92,255,.3),transparent 55%),radial-gradient(ellipse at 90% 25%,rgba(255,120,190,.16),transparent 50%),#07060f;min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:22px 18px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:14px;background:#0b0a1a;display:grid;place-items:center;font-size:26px;color:var(--p);box-shadow:0 8px 26px rgba(111,92,255,.4)}
+.brand b{font-size:17px}.brand small{display:block;color:var(--d);font-size:11px;margin-top:2px;font-weight:400}
+.repo-btn{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:linear-gradient(135deg,#6f5cff,#a965ff);box-shadow:0 6px 20px rgba(111,92,255,.35);white-space:nowrap}
+.hero{margin-top:26px;padding:26px 22px;border-radius:24px;background:linear-gradient(135deg,rgba(46,40,92,.75),rgba(24,20,52,.8));border:1px solid var(--line);text-align:center}
+.logo{width:96px;height:96px;margin:0 auto 12px;border-radius:26px;background:#0b0a1a;display:grid;place-items:center;font-size:52px;color:var(--p);box-shadow:0 12px 40px rgba(111,92,255,.4)}
+h1{font-size:clamp(21px,4.6vw,32px);margin:8px 0;background:linear-gradient(90deg,#fff,#bfb7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#c4bedf;line-height:1.8;font-size:14px;margin:8px auto 18px;max-width:700px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:14px;font-size:14px;font-weight:700;text-decoration:none;color:#fff;background:linear-gradient(135deg,#6f5cff,#9a68ff);box-shadow:0 8px 24px rgba(111,92,255,.32)}
+.btn.ghost{background:rgba(35,30,70,.65);border:1px solid var(--line);box-shadow:none;color:#dcd7ff;margin-left:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.card{padding:18px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.card h3{margin:0 0 8px;font-size:15px;color:#f2efff}.card p{margin:0;color:var(--d);font-size:13px;line-height:1.75}
+.note{margin-top:18px;padding:14px 16px;border-radius:16px;background:rgba(111,92,255,.12);border:1px solid var(--line);color:#c9c3ea;font-size:12.5px;line-height:1.8}
+footer{margin-top:34px;padding:20px 18px calc(24px + env(safe-area-inset-bottom));text-align:center;color:#77719b;font-size:12px;border-top:1px solid rgba(160,150,255,.12)}
+footer b{color:#b9b2e6}
+@media(max-width:520px){.repo-btn{padding:8px 12px;font-size:12px}.brand b{font-size:14px}.btn.ghost{margin-left:0;margin-top:8px}}
+</style></head><body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><div class="mark">✦</div><div><b>StarWeave Virtual For Android</b><small>安卓虚拟引擎应用</small></div></div>
+    <a class="repo-btn" href="https://github.com/AIBIJIAO624/StarWeave-Virtual-Visual-Engine-For-Android" target="_blank" rel="noopener">进入 GitHub 仓库 ↗</a>
+  </div>
+
+  <section class="hero">
+    <div class="logo">✦</div>
+    <h1>StarWeave Virtual Visual Engine For Android</h1>
+    <p class="lead">StarWeave 自研视觉小说引擎的安卓端应用：轻量 WebView 虚拟引擎外壳 + 自研 StarWeave Visual Engine 核心。GitHub Actions 自动使用 Gradle 构建 APK 并发布 Release。</p>
+    <a class="btn" href="https://github.com/AIBIJIAO624/StarWeave-Virtual-Visual-Engine-For-Android/releases/download/v0.8.0-beta/StarWeave-Virtual-Engine-For-Android-v0.8.0-beta.apk">⬇ 直接下载 Android APK</a>
+    <a class="btn ghost" href="https://github.com/AIBIJIAO624/StarWeave-Visual-Engine" target="_blank" rel="noopener">主引擎源码仓库 ↗</a>
+  </section>
+
+  <div class="grid">
+    <div class="card"><h3>✦ 自研引擎核心</h3><p>主引擎必须是 StarWeave Visual Engine 自研核心；安卓端作为虚拟运行外壳，保持轻量和快速启动。</p></div>
+    <div class="card"><h3>⚙ 自动构建 APK</h3><p>推送 v* Tag 后 GitHub Actions 自动安装 JDK/Android SDK，执行 Gradle assembleDebug，并把 APK 作为 Release 资源发布，直链下载。</p></div>
+    <div class="card"><h3>📦 独立仓库</h3><p>安卓虚拟引擎单独一个仓库；外部引擎转 APK 工具在 StarWeave-Developer-Android-Tools，主引擎在 StarWeave-Visual-Engine。</p></div>
+    <div class="card"><h3>🧩 与主引擎同源</h3><p>沿用同一套 StarWeave 品牌、自研 .swv 方向与 v0.8.0 版本号，后续继续接入自研引擎运行时。</p></div>
+  </div>
+
+  <div class="note">当前 Release 构建由 GitHub Actions 自动完成；如果 APK 直链暂时 404，请稍等 Actions 构建完成，或进入右上角仓库 Actions 页面查看。</div>
+</div>
+<footer>All rights reserved. <b>StarWeave（织星）</b> · Copyright © 2027 HOS / AIBIJIAO624</footer>
+</body></html>
