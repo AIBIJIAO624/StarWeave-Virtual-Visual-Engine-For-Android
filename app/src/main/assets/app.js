@@ -894,3 +894,37 @@
   showScreen('home');
   refreshGames();
 })();
+
+/* ---- external engine games / cloud build (StarWeave Virtual parity) ---- */
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function openPanel(html){
+    var ov=$('panelOverlay'), pn=$('panel');
+    if(!ov||!pn) return;
+    pn.innerHTML=html+'<div class="row"><button class="btn" id="extraClose">关闭</button></div>';
+    ov.classList.remove('hidden');
+    var c=$('extraClose'); if(c) c.onclick=function(){ ov.classList.add('hidden'); };
+  }
+  function showExternal(){
+    var N=window.StarWeaveNative; if(!N||!N.listExternalGames) return;
+    var arr=[]; try{ arr=JSON.parse(N.listExternalGames()||'[]'); }catch(e){}
+    if(!arr.length){ openPanel('<h2>外部引擎游戏</h2><p class="muted">未找到 RP / KiriKiri / ONScripter / TyranoScript 游戏。请把游戏放到 /sdcard/Download、/sdcard/Games、/sdcard/RinLoom 或 /sdcard/StarWeave 后重试。</p>'); return; }
+    var html='<h2>外部引擎游戏</h2><p class="muted">点击游戏启动；未安装引擎插件会打开浏览器直链下载。</p>';
+    arr.forEach(function(g,i){
+      html+='<div class="slot" style="margin-bottom:8px"><div style="flex:1"><b>'+String(g.title||'').replace(/[<>&]/g,'')+'</b><small style="display:block;color:#9a94c2">'+g.engine+' · '+String(g.path||'')+'</small></div><button class="btn" data-ext="'+i+'">启动</button></div>';
+    });
+    openPanel(html);
+    var btns=document.querySelectorAll('#panel [data-ext]');
+    btns.forEach(function(b){ b.onclick=function(){ var g=arr[parseInt(b.getAttribute('data-ext'),10)]; if(N.launchExternal) N.launchExternal(g.path, g.engine); }; });
+  }
+  function init(){
+    var b=$('btnExternalGames'); if(b) b.onclick=showExternal;
+    var c=$('btnCloudBuild'); if(c) c.onclick=function(){
+      var N=window.StarWeaveNative;
+      openPanel('<h2>APK 云端打包 / 工具</h2><p class="muted">电脑端转换工具不能直接在 Android 上运行；手机端通过 GitHub Actions 云端构建或打开工具 Release。</p><div class="row"><button class="btn primary" id="goActions">打开 GitHub Actions 云端打包</button><button class="btn" id="goTools">打开 APK 转换工具 Release</button></div>');
+      var a=$('goActions'); if(a) a.onclick=function(){ if(N.openCloudBuild) N.openCloudBuild(); };
+      var t=$('goTools'); if(t) t.onclick=function(){ if(N.openTools) N.openTools(); };
+    };
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();

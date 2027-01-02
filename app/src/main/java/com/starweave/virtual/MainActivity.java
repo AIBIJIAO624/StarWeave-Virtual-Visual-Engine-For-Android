@@ -1,6 +1,7 @@
 package com.starweave.virtual;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ContentResolver;
 import android.content.Intent;
 import android.database.Cursor;
@@ -203,6 +204,140 @@ public class MainActivity extends Activity {
                     toast("无法打开文件夹选择器：" + e.getMessage());
                 }
             });
+        }
+
+
+        private int versionCode(File game) {
+            try {
+                File f = new File(game, "game/script_version.txt");
+                if (f.isFile()) {
+                    java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\((\\d+)\\s*,\\s*(\\d+)").matcher(readText(f));
+                    if (m.find()) return Integer.parseInt(m.group(1)) * 1000 + Integer.parseInt(m.group(2));
+                }
+            } catch (Exception ignored) {}
+            return -1;
+        }
+
+        private String[] rpEngine(int code) {
+            if (code >= 8060) return new String[]{"renpy86", "8.6.2", "com.renlauncher.engine86"};
+            if (code >= 8040) return new String[]{"renpy850", "8.5.0", "com.renlauncher.engine850"};
+            if (code >= 8030) return new String[]{"renpy83", "8.3.7", "com.renlauncher.engine83"};
+            if (code >= 8020) return new String[]{"renpy823", "8.2.3", "com.renlauncher.engine823"};
+            if (code >= 8000) return new String[]{"renpy813", "8.1.3", "com.renlauncher.engine813"};
+            if (code >= 7080) return new String[]{"renpy78", "7.8.7", "com.renlauncher.engine78"};
+            if (code >= 7040) return new String[]{"renpy771", "7.7.1", "com.renlauncher.engine771"};
+            if (code >= 7020) return new String[]{"renpy735", "7.3.5", "com.renlauncher.engine735"};
+            return new String[]{"renpy713", "7.1.3", "com.renlauncher.engine713"};
+        }
+
+        private void openUrl(String url) {
+            try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
+            catch (Exception e) { toast("无法打开浏览器：" + url); }
+        }
+
+        @JavascriptInterface
+        public String listExternalGames() {
+            JSONArray arr = new JSONArray();
+            ArrayList<String> seen = new ArrayList<>();
+            File ext = android.os.Environment.getExternalStorageDirectory();
+            File[] roots = new File[]{new File(ext, "Download"), new File(ext, "Games"), new File(ext, "RinLoom"), new File(ext, "StarWeave")};
+            for (File root : roots) scanExternal(root, 0, arr, seen);
+            return arr.toString();
+        }
+
+        private void scanExternal(File dir, int depth, JSONArray arr, ArrayList<String> seen) {
+            if (dir == null || !dir.isDirectory() || depth > 3 || arr.length() > 100) return;
+            String engine = detectEngine(dir);
+            if (engine != null) {
+                try {
+                    String path = dir.getAbsolutePath();
+                    if (!seen.contains(path)) {
+                        seen.add(path);
+                        JSONObject o = new JSONObject();
+                        o.put("path", path);
+                        o.put("title", dir.getName());
+                        o.put("engine", engine);
+                        arr.put(o);
+                    }
+                } catch (Exception ignored) {}
+                return;
+            }
+            File[] fs = dir.listFiles();
+            if (fs == null) return;
+            for (File f : fs) {
+                if (!f.isDirectory()) continue;
+                String n = f.getName();
+                if (n.startsWith(".") || n.equals("Android") || n.equals("saves") || n.equals("node_modules")) continue;
+                scanExternal(f, depth + 1, arr, seen);
+            }
+        }
+
+        private String detectEngine(File dir) {
+            File game = new File(dir, "game");
+            if (game.isDirectory()) {
+                File[] gs = game.listFiles();
+                if (gs != null) for (File g : gs) {
+                    String n = g.getName().toLowerCase();
+                    if (g.isFile() && (n.endsWith(".rpa") || n.endsWith(".rpyc") || n.equals("script_version.txt"))) return "renpy";
+                }
+            }
+            File[] fs = dir.listFiles();
+            if (fs != null) for (File f : fs) if (f.isFile() && f.getName().toLowerCase().endsWith(".xp3")) return "kirikiri";
+            if (new File(dir, "nscript.dat").isFile() || new File(dir, "nscr_sec.dat").isFile() || new File(dir, "arc.nsa").isFile()) return "onscripter";
+            if (new File(dir, "data/scenario").isDirectory() || new File(dir, "tyrano").isDirectory()) return "tyrano";
+            return null;
+        }
+
+        @JavascriptInterface
+        public void launchExternal(String path, String engine) {
+            final File game = new File(path);
+            runOnUiThread(() -> {
+                try {
+                    if ("renpy".equals(engine)) {
+                        int code = versionCode(game);
+                        if (code < 0) {
+                            final String[][] options = {{"7.1.3","com.renlauncher.engine713"},{"7.3.5","com.renlauncher.engine735"},{"7.7.1","com.renlauncher.engine771"},{"7.8.7","com.renlauncher.engine78"},{"8.1.3","com.renlauncher.engine813"},{"8.2.3","com.renlauncher.engine823"},{"8.3.7","com.renlauncher.engine83"},{"8.5.0","com.renlauncher.engine850"},{"8.6.2","com.renlauncher.engine86"}};
+                            String[] labels = new String[options.length];
+                            for (int i = 0; i < options.length; i++) labels[i] = "Ren'Py " + options[i][0] + " · " + (isPkgInstalled(options[i][1]) ? "已安装" : "未安装");
+                            new AlertDialog.Builder(MainActivity.this).setTitle("选择 RP 引擎版本").setItems(labels, (d, which) -> launchRp(game, options[which][0], options[which][1])).setNegativeButton("取消", null).show();
+                        } else {
+                            String[] e = rpEngine(code);
+                            launchRp(game, e[1], e[2]);
+                        }
+                        return;
+                    }
+                    if ("kirikiri".equals(engine)) { toast("KiriKiri：请安装 Kirikiroid2 后打开游戏目录：" + path); openUrl("https://github.com/zeas2/Kirikiroid2"); return; }
+                    if ("onscripter".equals(engine)) { toast("ONScripter：请安装 ONScripter 后打开游戏目录：" + path); openUrl("https://github.com/bitmingw/ONScripter"); return; }
+                    if ("tyrano".equals(engine)) { toast("TyranoScript：将游戏目录用本地 Web 容器打开：" + path); openUrl("file://" + path + "/index.html"); return; }
+                    toast("未识别引擎：" + engine);
+                } catch (Exception e) { toast("启动失败：" + e.getMessage()); }
+            });
+        }
+
+        private void launchRp(File game, String version, String pkg) {
+            if (!isPkgInstalled(pkg)) {
+                toast("未安装 Ren'Py " + version + " 插件，正在打开浏览器下载…");
+                openUrl("https://github.com/AIBIJIAO624/RinLoom/releases/download/v0.1.0-beta/RinLoom-Plugin-RenPy-" + version + ".apk");
+                return;
+            }
+            Intent it = new Intent().setClassName(pkg, "com.renlauncher.engine.GameActivity");
+            it.putExtra("folder", game.getAbsolutePath());
+            it.putExtra("title", game.getName());
+            startActivity(it);
+        }
+
+        private boolean isPkgInstalled(String pkg) {
+            try { getPackageManager().getPackageInfo(pkg, 0); return true; } catch (Exception e) { return false; }
+        }
+
+        @JavascriptInterface
+        public void openCloudBuild() {
+            runOnUiThread(() -> openUrl("https://github.com/AIBIJIAO624/RinLoom/actions"));
+        }
+
+        @JavascriptInterface
+        public void openTools() {
+            runOnUiThread(() -> openUrl("https://github.com/AIBIJIAO624/StarWeave-Developer-Android-Tools/releases"));
         }
 
         @JavascriptInterface
