@@ -1,0 +1,42 @@
+Made with StarWeave
+There is no anyting
+# StarWeave（织星）示例脚本 — 文件后缀 .swv
+# 语法：label / say / scene / show / hide / choice / jump / call / return / set / persist / if / play music / play sound / end
+
+label start:
+    scene room
+    play music bgm_soft loop
+    show girl at center
+    say "？？？" "欢迎来到 StarWeave（织星）——一款完全自研、轻量快速的视觉小说引擎。"
+    say "少女" "我不是 RP 的套壳：从脚本语言 .swv、虚拟机到渲染器，全部由 StarWeave 自己实现。"
+    say "少女" "我们做它的初心很简单：比传统大型引擎体积更小，启动更快。"
+    choice:
+        "看看它有哪些优势" -> advantages
+        "直接体验分支和结尾" -> branch_demo
+
+label advantages:
+    say "少女" "第一，体积小。主程序不捆绑 RP 或其他大型运行时；需要玩其他引擎游戏时，才会按需询问是否从网上拉取对应引擎源码做适配。"
+    say "少女" "第二，启动快。启动阶段只加载必要模块，不拉起浏览器、虚拟机和庞大引擎库，打开示例项目几乎立刻进入画面。"
+    say "少女" "第三，脚本简单直白。.swv 用记事本就能改写：say、scene、show、hide、choice、set、if、jump、call、return、play music。"
+    say "Narrator" "第四，文件规范清楚：.swproj 是项目，.swv 是剧本，.swp 是可打包分发或加密的资源包，.swsave 是存档，文件头统一带 Made with StarWeave。"
+    say "少女" "第五，跨平台且依赖少：Windows 自带 Python 与 pygame-ce 运行时，Linux 和 macOS 也能直接运行。"
+    say "少女" "第六，兼容性按需开启：能识别 RP、KiriKiri、ONScripter、TyranoScript、RPG Maker 等 Gal 引擎；遇到它们时先询问你，再决定是否拉取源码，不把用不到的东西塞进引擎。"
+    set score = 1
+    if score == 1:
+        say "少女" "看，变量 score 现在是 1，条件判断和分支都能正常工作。"
+    jump branch_demo
+
+label branch_demo:
+    say "少女" "接下来是分支演示：选择会跳转到不同标签，也能配合变量和 call/return 组织剧情。"
+    choice:
+        "我已经了解，结束演示" -> ending
+        "再听一句总结" -> summary
+
+label summary:
+    say "少女" "StarWeave 的目标不是复刻一个臃肿的万能引擎，而是做一个体积小、启动快、脚本自己掌控、需要时再扩展兼容的视觉小说引擎。"
+    jump ending
+
+label ending:
+    hide girl
+    say "Narrator" "本次试玩结束，感谢体验 StarWeave（织星）自研引擎！"
+    end

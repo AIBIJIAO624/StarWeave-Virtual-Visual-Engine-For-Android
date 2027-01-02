@@ -1,0 +1,16 @@
+Made with StarWeave
+There is no anyting
+{
+  "engine": "StarWeave",
+  "engine_version": "0.1.0",
+  "format": 1,
+  "name": "MyFirstVN",
+  "title": "我的第一部 StarWeave 作品",
+  "author": "HOS",
+  "resolution": [
+    1280,
+    720
+  ],
+  "entry": "start",
+  "created": "2027-01-01T14:23:48"
+}

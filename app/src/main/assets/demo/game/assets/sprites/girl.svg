@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8f7bff"/><stop offset="1" stop-color="#5b46d6"/>
+    </linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8fb3"/><stop offset="1" stop-color="#e85d8a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#b7a8ff" stop-opacity=".55"/><stop offset="1" stop-color="#b7a8ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="300" cy="840" rx="210" ry="42" fill="#000" opacity=".35"/>
+  <circle cx="300" cy="420" r="250" fill="url(#glow)"/>
+  <!-- back hair -->
+  <path d="M300 120 C170 120 132 250 140 380 C146 520 130 640 110 780 L200 760 C210 640 214 560 220 470 L380 470 C386 560 390 640 400 760 L490 780 C470 640 454 520 460 380 C468 250 430 120 300 120 Z" fill="url(#hair)"/>
+  <!-- body / dress -->
+  <path d="M230 500 C215 540 200 600 190 900 L410 900 C400 600 385 540 370 500 Z" fill="url(#dress)"/>
+  <path d="M230 500 L300 560 L370 500 L360 540 L300 600 L240 540 Z" fill="#fff" opacity=".9"/>
+  <path d="M298 560 L302 560 L306 900 L294 900 Z" fill="#fff" opacity=".55"/>
+  <!-- arms -->
+  <path d="M235 520 C200 560 178 620 172 690 C170 715 196 720 204 696 C214 640 232 596 256 560 Z" fill="#ffd9c7"/>
+  <path d="M365 520 C400 560 422 620 428 690 C430 715 404 720 396 696 C386 640 368 596 344 560 Z" fill="#ffd9c7"/>
+  <!-- neck & head -->
+  <rect x="280" y="450" width="40" height="60" rx="16" fill="#ffd9c7"/>
+  <ellipse cx="300" cy="360" rx="122" ry="138" fill="#ffe3d4"/>
+  <!-- hair bangs -->
+  <path d="M178 350 C170 220 228 140 300 140 C372 140 430 220 422 350 C400 290 370 260 336 246 C330 290 306 312 286 322 C268 290 244 272 218 262 C204 292 188 320 178 350 Z" fill="url(#hair)"/>
+  <path d="M196 400 C160 430 150 520 168 600 C186 540 198 470 214 436 Z" fill="url(#hair)"/>
+  <path d="M404 400 C440 430 450 520 432 600 C414 540 402 470 386 436 Z" fill="url(#hair)"/>
+  <!-- hair ornament -->
+  <g transform="translate(382 250)">
+    <path d="M0 -26 L8 -8 L26 0 L8 8 L0 26 L-8 8 L-26 0 L-8 -8 Z" fill="#ffe27a"/>
+    <circle r="6" fill="#fff"/>
+  </g>
+  <!-- eyes -->
+  <ellipse cx="252" cy="372" rx="24" ry="32" fill="#3a2c5c"/>
+  <ellipse cx="348" cy="372" rx="24" ry="32" fill="#3a2c5c"/>
+  <ellipse cx="252" cy="380" rx="16" ry="20" fill="#7c63ff"/>
+  <ellipse cx="348" cy="380" rx="16" ry="20" fill="#7c63ff"/>
+  <circle cx="244" cy="360" r="7" fill="#fff"/>
+  <circle cx="340" cy="360" r="7" fill="#fff"/>
+  <circle cx="259" cy="390" r="4" fill="#fff" opacity=".8"/>
+  <circle cx="355" cy="390" r="4" fill="#fff" opacity=".8"/>
+  <!-- brows -->
+  <path d="M226 332 Q250 322 276 334" stroke="#5b46d6" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M324 334 Q350 322 374 332" stroke="#5b46d6" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- blush -->
+  <ellipse cx="214" cy="414" rx="24" ry="11" fill="#ff9aa9" opacity=".5"/>
+  <ellipse cx="386" cy="414" rx="24" ry="11" fill="#ff9aa9" opacity=".5"/>
+  <!-- mouth -->
+  <path d="M286 428 Q300 444 314 428" stroke="#d0607e" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- legs hint -->
+  <rect x="262" y="880" width="30" height="18" rx="8" fill="#ffe3d4"/>
+  <rect x="308" y="880" width="30" height="18" rx="8" fill="#ffe3d4"/>
+  <!-- sparkles -->
+  <g fill="#fff" opacity=".85">
+    <path d="M96 200 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z"/>
+    <path d="M500 300 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"/>
+    <path d="M480 660 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"/>
+  </g>
+</svg>

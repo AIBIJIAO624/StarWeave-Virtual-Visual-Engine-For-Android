@@ -25,17 +25,34 @@ jobs:
           gradle assembleDebug --no-daemon
           mkdir -p dist
           cp app/build/outputs/apk/debug/app-debug.apk "dist/StarWeave-Virtual-Engine-For-Android-${TAG}.apk"
+          ls -lh dist/
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: StarWeave-Virtual-APK
+          path: dist/*.apk
+          if-no-files-found: error
       - name: Publish Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
           name: StarWeave Virtual Visual Engine For Android ${{ github.ref_name }}
+          overwrite_files: true
           body: |
             [直链下载 APK](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/StarWeave-Virtual-Engine-For-Android-${{ github.ref_name }}.apk)
 
-            StarWeave Virtual Visual Engine For Android ${{ github.ref_name }}
-            - 安卓虚拟引擎应用源码与 Actions 自动构建
-            - 自研引擎核心：StarWeave Visual Engine
+            StarWeave Virtual For Android ${{ github.ref_name }} —— 织星自研视觉小说引擎的安卓虚拟运行时。
+            体积仍然很小，但已内置完整可用的 .swv 引擎功能（不是只有开始界面）：
+
+            - **真正解析并运行 StarWeave 脚本**：label / say / scene / show / hide / choice / jump / call / return / set / persist / if-else / play music / play sound / end
+            - **兼容 .swp 加密资源包**：与桌面版相同的 SWPKGV1 容器（SHA-256 密钥流 + zlib），可直接打开 .swp 游戏
+            - **兼容 .swproj 项目文件夹**：可直接选择包含 .swproj 或 game/ 的文件夹导入
+            - **内置示例游戏**：打开即玩，带背景、立绘、对话、选项、分支与背景音乐
+            - **完整播放器功能**：打字机文字、点击/空格推进、数字键选选项、自动播放、快进、回退、对话历史
+            - **存档系统**：6 个存档槽 + 快速存档/读档（F5/F9）、跨存档持久变量
+            - **设置**：文字速度（慢/中/快/瞬间）、字号（小/中/大/特大），自动保存
+            - **背景图**（png/jpg/jpeg/webp/bmp/gif/svg）与立绘五档位置（farleft/left/center/right/farright）
+            - 运行时全部在 WebView 内的 JavaScript 实现，不依赖 Python / 网络 / 外部运行时，因此 APK 依然轻量
           files: dist/*.apk
           fail_on_unmatched_files: true

@@ -1,20 +1,99 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
 <title>StarWeave Virtual</title>
-<style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:#07060f;color:#ecebff;font-family:system-ui,sans-serif;overflow:hidden}
-body{display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 20% 0%,rgba(111,92,255,.32),transparent 55%),radial-gradient(ellipse at 90% 30%,rgba(255,120,190,.18),transparent 50%),#07060f}
-.card{width:min(92vw,560px);padding:30px 24px;border-radius:24px;background:rgba(24,21,52,.82);border:1px solid rgba(160,150,255,.25);text-align:center}
-.logo{width:96px;height:96px;margin:0 auto 14px;border-radius:24px;background:#0b0a1a;display:grid;place-items:center;font-size:50px;color:#8d8cff;box-shadow:0 10px 40px rgba(111,92,255,.35)}
-h1{font-size:22px;margin:6px 0;background:linear-gradient(90deg,#fff,#c3bbff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{font-size:12px;color:#9c97c6;line-height:1.8;margin-top:12px}
-.badge{display:inline-block;margin-top:14px;padding:7px 14px;border-radius:999px;background:rgba(111,92,255,.25);border:1px solid rgba(160,150,255,.35);font-size:12px;color:#d9d4ff}
-</style></head><body>
-<div class="card">
-  <div class="logo">✦</div>
-  <h1>StarWeave Virtual Visual Engine For Android</h1>
-  <div class="sub">织星自研视觉小说引擎 · 安卓虚拟引擎应用<br>轻量、离线、快速启动；主引擎核心为 StarWeave 自研。</div>
-  <div class="badge">v0.8.0 · StarWeave Visual Engine</div>
-  <div class="sub">用同样的 .swv 脚本、图片、字体和音乐，结合安卓端虚拟引擎运行你的故事。</div>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 主页 -->
+  <section id="home" class="screen active">
+    <div class="home-inner">
+      <div class="brand">
+        <div class="logo">✦</div>
+        <h1>StarWeave <span>Virtual</span></h1>
+        <p class="tagline">织星自研视觉小说引擎 · 安卓虚拟运行时 · .swv / .swproj / .swp</p>
+      </div>
+
+      <div class="home-actions">
+        <button class="btn primary" id="btnDemo">▶ 开始示例游戏</button>
+        <button class="btn" id="btnOpenSwp">📦 打开 .swp 游戏包</button>
+        <button class="btn" id="btnOpenDir">📁 打开游戏文件夹</button>
+      </div>
+
+      <div class="section-title">
+        <span>我的游戏</span>
+        <button class="link-btn" id="btnRefreshGames">刷新</button>
+      </div>
+      <div id="gameList" class="game-list"></div>
+
+      <div class="home-foot">
+        <button class="link-btn" id="btnAbout">关于 / 引擎信息</button>
+        <span>v0.9.0 · StarWeave Virtual Engine</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 加载 -->
+  <section id="loading" class="screen">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <div id="loadingText">正在加载…</div>
+    </div>
+  </section>
+
+  <!-- 游戏画面 -->
+  <section id="game" class="screen">
+    <div id="stage">
+      <div id="bgLayer"></div>
+      <div id="spriteLayer"></div>
+
+      <div id="gameTop">
+        <button id="btnGameBack" class="ghost-btn">← 标题</button>
+        <div id="gameTitle" class="game-title"></div>
+        <div class="top-right">
+          <button id="btnAuto" class="ghost-btn" title="自动播放">自动</button>
+          <button id="btnSkip" class="ghost-btn" title="快进">快进</button>
+          <button id="btnMenu" class="ghost-btn" title="菜单">☰ 菜单</button>
+        </div>
+      </div>
+
+      <div id="choices" class="hidden"></div>
+
+      <div id="textWrap">
+        <div id="textbox">
+          <div id="speaker" class="hidden"></div>
+          <div id="text"></div>
+          <div id="nextHint">▼ 点击继续</div>
+        </div>
+      </div>
+
+      <div id="endOverlay" class="overlay hidden">
+        <div class="dialog end-dialog">
+          <h2>— 完 —</h2>
+          <p id="endStats" class="muted"></p>
+          <div class="row">
+            <button class="btn" id="btnEndReplay">重新开始</button>
+            <button class="btn primary" id="btnEndTitle">返回标题</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 通用面板（菜单/存档/读档/设置/历史/关于） -->
+  <div id="panelOverlay" class="overlay hidden">
+    <div class="dialog" id="panel"></div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
 </div>
-</body></html>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
