@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="swSplash" style="position:fixed;inset:0;z-index:9999;background:#07060f;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s"><div style="width:96px;height:96px;border-radius:26px;background:#0b0a1a;display:grid;place-items:center;font-size:52px;color:#8d8cff;box-shadow:0 12px 40px rgba(111,92,255,.45);animation:swPop 1.4s ease both">✦</div><div style="margin-top:16px;font-size:21px;font-weight:800;color:#ecebff;letter-spacing:1px">StarWeave</div><div style="margin-top:6px;font-size:11px;color:#9d98c5;letter-spacing:2px">VIRTUAL VISUAL ENGINE FOR ANDROID</div><style>@keyframes swPop{0%{transform:scale(.7);opacity:0}55%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}</style></div>
+<script>setTimeout(function(){var el=document.getElementById('swSplash');if(el){el.style.opacity='0';setTimeout(function(){el.remove();},520);}},1800);</script>
 <div id="app">
 
   <!-- 主页 -->
@@ -35,7 +37,7 @@
 
       <div class="home-foot">
         <button class="link-btn" id="btnAbout">关于 / 引擎信息</button>
-        <span>v0.9.0 · StarWeave Virtual Engine</span>
+        <span>v0.9.2 · StarWeave Virtual Engine</span>
       </div>
     </div>
   </section>
